@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Die 8 Bausteine - Second Brain Guide"
+  description="Drop Box, Sorter, Form, Filing Cabinet, Receipt, Bouncer, Tap on the Shoulder, Fix Button - alle Komponenten erklärt."
+>
+  <h1>Die 8 Bausteine</h1>
+  <p>Jeder Baustein hat einen klaren Job. Zusammen bilden sie ein System, das für dich arbeitet.</p>
+
+  <div class="toc">
+    <h3>Inhalt</h3>
+    <ul>
+      <li><a href="#dropbox">1. Drop Box</a></li>
+      <li><a href="#sorter">2. Sorter</a></li>
+      <li><a href="#form">3. Form</a></li>
+      <li><a href="#filing-cabinet">4. Filing Cabinet</a></li>
+      <li><a href="#receipt">5. Receipt</a></li>
+      <li><a href="#bouncer">6. Bouncer</a></li>
+      <li><a href="#tap">7. Tap on the Shoulder</a></li>
+      <li><a href="#fix">8. Fix Button</a></li>
+    </ul>
+  </div>
+
+  <h2 id="dropbox">1. Drop Box</h2>
+  <p><strong>Engineering-Begriff:</strong> Capture Door, Ingress Point, Input Channel</p>
+
+  <p>Das ist der eine Ort, wo du Gedanken hinwirfst, ohne nachzudenken. Es muss reibungslos sein - wenn das Erfassen mehr als ein paar Sekunden dauert, wirst du es nicht konsistent tun.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">In diesem System</div>
+    <p>Ein privater Slack-Kanal namens <code>#sb-inbox</code>. Eine Nachricht pro Gedanke. Kein Organisieren, kein Taggen, keine Entscheidungen.</p>
+  </div>
+
+  <p><strong>Die kritische Regel:</strong> Du darfst nicht drei Capture-Points haben. Du hast einen, und er erfordert null Entscheidungen.</p>
+
+  <p>Warum? Weil jeder zusätzliche Capture-Point eine Entscheidung ist: "Soll ich das in meine Notiz-App oder meinen Slack-Kanal oder meinen E-Mail-Entwurf packen?" Diese Entscheidung, fünfzig Mal am Tag getroffen, ist ermüdend.</p>
+
+  <p><strong>Ein Inbox. Eine Aktion. Eine Gewohnheit.</strong></p>
+
+  <h2 id="sorter">2. Sorter</h2>
+  <p><strong>Engineering-Begriff:</strong> Classifier, Router, Categorization Layer</p>
+
+  <p>Das ist der AI-Schritt, der entscheidet, in welchen Bucket dein Gedanke gehört - ohne dass du nachdenken musst. Ist das eine Person? Ein Projekt? Eine Idee? Ein Admin-Errand?</p>
+
+  <p><strong>Der Sorter ist der Grund, warum dieses System anders ist als jede Notiz-App, die du aufgegeben hast.</strong></p>
+
+  <p>Der Hauptgrund, warum Second Brains scheitern: Sie verlangen Taxonomie-Arbeit beim Erfassen. Der Sorter entfernt das komplett.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Wie es funktioniert</div>
+    <p>Du wirfst einen rohen Gedanken in deinen Slack-Kanal. Zapier pickt ihn auf und sendet ihn an Claude/ChatGPT mit einem Classification-Prompt. Die AI findet heraus was es ist, extrahiert relevante Details, benennt es sinnvoll und gibt strukturierte Daten zurück.</p>
+  </div>
+
+  <p>Klassifikation ist ein gelöstes Problem in 2026. Du gibst dem Model ein klares Schema und Beispiele, und es routet akkurat.</p>
+
+  <h2 id="form">3. Form</h2>
+  <p><strong>Engineering-Begriff:</strong> Schema, Data Contract, Record Structure</p>
+
+  <p>Das ist der Satz von Feldern, den dein System verspricht zu produzieren und zu speichern für jeden Typ.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>People</h3>
+      <ul>
+        <li>Name</li>
+        <li>Context (Wie kennst du sie?)</li>
+        <li>Follow-ups</li>
+        <li>Last Updated</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Projects</h3>
+      <ul>
+        <li>Name</li>
+        <li>Status (active, waiting, blocked, someday, done)</li>
+        <li>Next Action</li>
+        <li>Notes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ideas</h3>
+      <ul>
+        <li>Title</li>
+        <li>One-liner</li>
+        <li>Elaboration</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Admin</h3>
+      <ul>
+        <li>Name</li>
+        <li>Due Date</li>
+        <li>Status</li>
+        <li>Notes</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Warum ist das wichtig? Ohne konsistente Form bekommst du unordentliche Notizen, die nicht zuverlässig abgefragt, zusammengefasst oder aufgetaucht werden können. <strong>Die Form ist was Automation möglich macht.</strong></p>
+
+  <h2 id="filing-cabinet">4. Filing Cabinet</h2>
+  <p><strong>Engineering-Begriff:</strong> Memory Store, Source of Truth, Persistence Layer</p>
+
+  <p>Das ist wo das System Fakten schreibt, damit sie später abgerufen werden können. Es muss beschreibbar durch Automation sein, lesbar durch Menschen, und einfache Filter und Views unterstützen.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">In diesem System</div>
+    <p><strong>Notion</strong> - speziell 5 Datenbanken: People, Projects, Ideas, Admin, und Inbox Log.</p>
+  </div>
+
+  <p><strong>Warum Notion?</strong></p>
+  <ul>
+    <li>Datenbanken sind visuell und einfach zu editieren</li>
+    <li>Du kannst Views filtern nach Status, Datum, Tags</li>
+    <li>Wenn was schief geht, siehst du was passiert ist</li>
+    <li>Solide API die Zapier zuverlässig beschreiben kann</li>
+  </ul>
+
+  <p><strong>Das Schlüsselprinzip:</strong> Dein Filing Cabinet ist deine Source of Truth. Wenn es eine Frage gibt was real ist - welche Projekte aktiv sind, was du versprochen hast nachzuverfolgen - hier lebt die Antwort.</p>
+
+  <h2 id="receipt">5. Receipt</h2>
+  <p><strong>Engineering-Begriff:</strong> Audit Trail, Ledger, Activity Log</p>
+
+  <p>Das ist ein Record von was reinkam, was das System damit gemacht hat, und wie confident es war.</p>
+
+  <p><strong>Die Receipt ist wichtiger als du denkst.</strong> Du gibst Systeme nicht auf weil sie imperfekt sind. Du gibst sie auf weil du ihnen nicht mehr vertraust. Und du hörst auf zu vertrauen weil Fehler mysteriös fühlen.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">In diesem System</div>
+    <p>Eine Notion-Datenbank namens <strong>Inbox Log</strong>. Jeder Capture wird geloggt mit:</p>
+    <ul>
+      <li>Original Text den du getippt hast</li>
+      <li>Wo es abgelegt wurde</li>
+      <li>Wie es benannt wurde</li>
+      <li>Confidence Score von der AI</li>
+    </ul>
+  </div>
+
+  <p>Wenn jetzt was off aussieht, kannst du es tracen. Du kannst sehen was das System entschieden hat. <strong>Vertrauen kommt von Sichtbarkeit, und Sichtbarkeit kommt von Logging.</strong></p>
+
+  <h2 id="bouncer">6. Bouncer</h2>
+  <p><strong>Engineering-Begriff:</strong> Confidence Filter, Guardrail, Quality Gate</p>
+
+  <p>Das ist der Mechanismus der verhindert dass low-quality Outputs deinen Memory Storage verschmutzen.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Wie es funktioniert</div>
+    <p>Wenn Claude/ChatGPT deinen Gedanken klassifiziert, gibt es auch einen <strong>Confidence Score zwischen 0 und 1</strong> zurück.</p>
+    <p>Wenn die Confidence unter einem Threshold ist (z.B. 0.6), wird das Item nicht in People/Projects/Ideas abgelegt. Stattdessen wird es im Inbox Log mit Status "Needs Review" geloggt und du bekommst eine Slack-Antwort:</p>
+    <p><em>"Ich bin nicht sicher wo das hingehört. Kannst du es mit einem Prefix reposten wie 'person:' oder 'project:' oder 'idea:'?"</em></p>
+  </div>
+
+  <p>Dieser einzelne Mechanismus ist was dein Second Brain davon abhält, ein Junk Drawer zu werden. <strong>Der Bouncer hält Dinge sauber genug dass du Vertrauen behältst.</strong></p>
+
+  <h2 id="tap">7. Tap on the Shoulder</h2>
+  <p><strong>Engineering-Begriff:</strong> Proactive Surfacing, Notification Layer, Push Mechanism</p>
+
+  <p>Das ist das System das nützliche Information zur richtigen Zeit zu dir pusht - ohne dass du suchen musst.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Daily Digest (7 Uhr)</h3>
+      <p>Eine Slack DM jeden Morgen mit:</p>
+      <ul>
+        <li>Deine Top 3 Aktionen für heute</li>
+        <li>Eine Sache wo du vielleicht feststeckst</li>
+        <li>Ein kleiner Win zum Bemerken</li>
+      </ul>
+      <p><em>Unter 150 Wörter. Passt auf einen Phone-Screen.</em></p>
+    </div>
+    <div class="card">
+      <h3>Weekly Review (Sonntag 16 Uhr)</h3>
+      <p>Eine wöchentliche Zusammenfassung mit:</p>
+      <ul>
+        <li>Was passiert ist</li>
+        <li>Deine größten offenen Loops</li>
+        <li>3 vorgeschlagene Aktionen für nächste Woche</li>
+        <li>Ein wiederkehrendes Thema das das System bemerkt hat</li>
+      </ul>
+      <p><em>Unter 250 Wörter.</em></p>
+    </div>
+  </div>
+
+  <p><strong>Warum das wichtig ist:</strong> Menschen retrieven nicht konsistent. Wir wachen nicht auf und denken "Ich sollte meine Notion-Datenbanken durchsuchen." Aber wir reagieren auf was vor uns auftaucht.</p>
+
+  <p>Der Tap on the Shoulder nutzt diese Tendenz. Er legt die richtige Information in deinen Weg. <strong>Diese Nudges sind was das System lebendig macht statt tot.</strong></p>
+
+  <h2 id="fix">8. Fix Button</h2>
+  <p><strong>Engineering-Begriff:</strong> Feedback Handle, Human-in-the-Loop Correction, Error Recovery Mechanism</p>
+
+  <p>Das ist der Ein-Schritt-Weg um Fehler zu korrigieren, ohne Dashboards zu öffnen oder Maintenance zu machen.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Wie es funktioniert</div>
+    <p>Wann immer Zapier was ablegt, antwortet es im Slack-Thread und bestätigt was es getan hat:</p>
+    <p><em>"Filed as Project: Website Relaunch. Confidence: 0.87. Reply 'fix: [correction]' if I got it wrong."</em></p>
+    <p>Wenn die Ablage falsch war, antwortest du einfach im Thread: <code>fix: this should be people, not projects</code></p>
+    <p>Das System updated den Record.</p>
+  </div>
+
+  <p><strong>Warum das wichtig ist:</strong> Systeme werden adoptiert wenn sie einfach zu reparieren sind. Wenn Fehler fixen sich wie Arbeit anfühlt, wirst du es nicht tun. Fehler akkumulieren. Du hörst auf zu vertrauen.</p>
+
+  <p><strong>Korrekturen müssen trivial sein oder Leute machen sie nicht.</strong> Der Fix Button macht Korrekturen trivial.</p>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Nächster Schritt</div>
+    <p>Jetzt kennst du die Bausteine. Als nächstes: <a href="principles/index.html">Die 12 Prinzipien</a> die sie zusammenhalten.</p>
+  </div>
+</BaseLayout>

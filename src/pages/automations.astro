@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Die 3 Automationen - Second Brain Guide"
+  description="Capture-to-File, Daily Digest, Weekly Review - Schritt für Schritt in Zapier bauen."
+>
+  <h1>Die 3 Automationen</h1>
+  <p>Drei Zaps. Das ist alles was du brauchst. Hier ist wie du sie baust.</p>
+
+  <div class="toc">
+    <h3>Übersicht</h3>
+    <ul>
+      <li><a href="#capture">Automation 1: Capture → Classify → File</a></li>
+      <li><a href="#daily">Automation 2: Daily Digest</a></li>
+      <li><a href="#weekly">Automation 3: Weekly Review</a></li>
+    </ul>
+  </div>
+
+  <h2 id="capture">Automation 1: Capture → Classify → File</h2>
+  <p>Das ist der Kern des Systems. Jede Nachricht in deinem Slack-Channel wird automatisch klassifiziert und in die richtige Notion-Datenbank geschrieben.</p>
+
+  <h3>Zapier Flow</h3>
+  <div class="steps">
+    <div class="step">
+      <h3>Trigger: New Message in Slack Channel</h3>
+      <p>App: Slack</p>
+      <p>Event: New Message Posted to Channel</p>
+      <p>Channel: Dein <code>#sb-inbox</code> Channel</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Send to AI for Classification</h3>
+      <p>App: Claude (oder OpenAI)</p>
+      <p>Event: Send Message</p>
+      <p>Prompt: Siehe <a href="prompts/index.html">Prompts-Seite</a></p>
+      <p>Der Prompt gibt dir strukturiertes JSON zurück mit: category, name, fields, confidence</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Parse JSON</h3>
+      <p>App: Code by Zapier (oder Formatter)</p>
+      <p>Parse die AI-Response in einzelne Felder die du verwenden kannst.</p>
+    </div>
+
+    <div class="step">
+      <h3>Path: Route by Category</h3>
+      <p>App: Paths by Zapier</p>
+      <p>Erstelle Paths basierend auf der category:</p>
+      <ul>
+        <li>Path A: category = "people" → Create in People DB</li>
+        <li>Path B: category = "project" → Create in Projects DB</li>
+        <li>Path C: category = "idea" → Create in Ideas DB</li>
+        <li>Path D: category = "admin" → Create in Admin DB</li>
+        <li>Path E: confidence &lt; 0.6 → Needs Review flow</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Action: Create in Notion (je Path)</h3>
+      <p>App: Notion</p>
+      <p>Event: Create Database Item</p>
+      <p>Database: Die entsprechende Datenbank</p>
+      <p>Felder: Aus dem geparsten JSON</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Log to Inbox Log</h3>
+      <p>App: Notion</p>
+      <p>Event: Create Database Item</p>
+      <p>Database: Inbox Log</p>
+      <p>Felder: Original Text, Category, Filed As, Confidence, Timestamp</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Reply in Slack Thread</h3>
+      <p>App: Slack</p>
+      <p>Event: Send Channel Message</p>
+      <p>Thread: Reply to the original message</p>
+      <p>Message: "Filed as [Category]: [Name]. Confidence: [Score]. Reply 'fix: [correction]' if wrong."</p>
+    </div>
+  </div>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Bouncer: Low Confidence Handling</div>
+    <p>Wenn confidence &lt; 0.6:</p>
+    <ul>
+      <li>Nicht in People/Projects/Ideas/Admin ablegen</li>
+      <li>In Inbox Log mit Status "Needs Review" ablegen</li>
+      <li>Slack Reply: "I'm not sure where this goes. Could you repost with a prefix like 'person:' or 'project:' or 'idea:'?"</li>
+    </ul>
+  </div>
+
+  <h2 id="daily">Automation 2: Daily Digest</h2>
+  <p>Jeden Morgen bekommst du eine Zusammenfassung was heute wichtig ist.</p>
+
+  <h3>Zapier Flow</h3>
+  <div class="steps">
+    <div class="step">
+      <h3>Trigger: Schedule</h3>
+      <p>App: Schedule by Zapier</p>
+      <p>Event: Every Day</p>
+      <p>Time: 7:00 AM (oder wann du willst)</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Query Active Projects</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Items</p>
+      <p>Database: Projects</p>
+      <p>Filter: Status = "Active"</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Query People with Follow-ups</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Items</p>
+      <p>Database: People</p>
+      <p>Filter: Follow-ups is not empty</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Query Due Admin Tasks</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Items</p>
+      <p>Database: Admin</p>
+      <p>Filter: Due Date = Today, Status != Done</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Send to AI for Summary</h3>
+      <p>App: Claude (oder OpenAI)</p>
+      <p>Prompt: Siehe <a href="prompts/index.html">Daily Digest Prompt</a></p>
+      <p>Input: Die Ergebnisse der drei Queries</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Send Slack DM</h3>
+      <p>App: Slack</p>
+      <p>Event: Send Direct Message</p>
+      <p>To: Du selbst</p>
+      <p>Message: Die AI-generierte Zusammenfassung</p>
+    </div>
+  </div>
+
+  <h2 id="weekly">Automation 3: Weekly Review</h2>
+  <p>Jeden Sonntag bekommst du einen Rückblick auf die Woche und Vorschläge für nächste Woche.</p>
+
+  <h3>Zapier Flow</h3>
+  <div class="steps">
+    <div class="step">
+      <h3>Trigger: Schedule</h3>
+      <p>App: Schedule by Zapier</p>
+      <p>Event: Every Week</p>
+      <p>Day: Sunday</p>
+      <p>Time: 4:00 PM</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Query Inbox Log (Last 7 Days)</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Items</p>
+      <p>Database: Inbox Log</p>
+      <p>Filter: Timestamp is within last 7 days</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Query All Active Projects</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Items</p>
+      <p>Database: Projects</p>
+      <p>Filter: Status = "Active" OR Status = "Waiting" OR Status = "Blocked"</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Send to AI for Review</h3>
+      <p>App: Claude (oder OpenAI)</p>
+      <p>Prompt: Siehe <a href="prompts/index.html">Weekly Review Prompt</a></p>
+      <p>Input: Inbox Log entries + Active Projects</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Send Slack DM</h3>
+      <p>App: Slack</p>
+      <p>Event: Send Direct Message</p>
+      <p>To: Du selbst</p>
+      <p>Message: Die AI-generierte Weekly Review</p>
+    </div>
+  </div>
+
+  <h2>Optional: Fix Button Automation</h2>
+  <p>Wenn jemand "fix: ..." in einem Thread antwortet, update den Eintrag.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>Trigger: New Message in Thread</h3>
+      <p>App: Slack</p>
+      <p>Event: New Message Posted to Channel</p>
+      <p>Filter: Message starts with "fix:"</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Parse Fix Command</h3>
+      <p>App: Code by Zapier</p>
+      <p>Extract: Was soll geändert werden?</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Find Original Entry</h3>
+      <p>App: Notion</p>
+      <p>Event: Find Database Item</p>
+      <p>Database: Inbox Log</p>
+      <p>Filter: Basierend auf Thread-Timestamp</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Update Entry</h3>
+      <p>App: Notion</p>
+      <p>Event: Update Database Item</p>
+      <p>Move to correct database / update fields</p>
+    </div>
+
+    <div class="step">
+      <h3>Action: Confirm in Slack</h3>
+      <p>App: Slack</p>
+      <p>Reply: "Fixed! Moved to [new category]."</p>
+    </div>
+  </div>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Nächster Schritt</div>
+    <p>Du brauchst die Prompts für die AI: <a href="prompts/index.html">Alle Prompts</a></p>
+  </div>
+</BaseLayout>

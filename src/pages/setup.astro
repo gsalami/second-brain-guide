@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Setup Guide - Second Brain in 90 Minuten"
+  description="Schritt-für-Schritt Anleitung: Slack-Kanal erstellen, Notion-Datenbanken aufsetzen, Zapier verbinden."
+>
+  <h1>Setup Guide</h1>
+  <p>Alles was du brauchst um dein AI Second Brain in 90 Minuten aufzusetzen.</p>
+
+  <div class="toc">
+    <h3>Übersicht</h3>
+    <ul>
+      <li><a href="#voraussetzungen">Voraussetzungen</a></li>
+      <li><a href="#slack">Schritt 1: Slack einrichten</a></li>
+      <li><a href="#notion">Schritt 2: Notion Datenbanken</a></li>
+      <li><a href="#zapier">Schritt 3: Zapier verbinden</a></li>
+      <li><a href="#ai">Schritt 4: AI-Provider wählen</a></li>
+    </ul>
+  </div>
+
+  <h2 id="voraussetzungen">Voraussetzungen</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Slack</h3>
+      <p>Kostenloser Account reicht. Du brauchst einen Workspace wo du Channels erstellen kannst.</p>
+      <p><a href="https://slack.com" target="_blank">slack.com</a></p>
+    </div>
+    <div class="card">
+      <h3>Notion</h3>
+      <p>Kostenloser Account reicht. Du brauchst die Möglichkeit Datenbanken zu erstellen.</p>
+      <p><a href="https://notion.so" target="_blank">notion.so</a></p>
+    </div>
+    <div class="card">
+      <h3>Zapier</h3>
+      <p>Starter Plan (~$20/Monat) für Multi-Step Zaps. Free Tier reicht nicht.</p>
+      <p><a href="https://zapier.com" target="_blank">zapier.com</a></p>
+    </div>
+    <div class="card">
+      <h3>Claude oder ChatGPT</h3>
+      <p>API-Zugang. Wenige Dollar pro Monat bei normalem Gebrauch.</p>
+      <p><a href="https://console.anthropic.com" target="_blank">Anthropic</a> oder <a href="https://platform.openai.com" target="_blank">OpenAI</a></p>
+    </div>
+  </div>
+
+  <h2 id="slack">Schritt 1: Slack einrichten</h2>
+
+  <div class="steps">
+    <div class="step">
+      <h3>Privaten Channel erstellen</h3>
+      <p>Erstelle einen neuen privaten Channel namens <code>#sb-inbox</code> (oder wie du willst).</p>
+      <p>Privat weil nur du hier reinpostest. Keine Ablenkung durch andere.</p>
+    </div>
+
+    <div class="step">
+      <h3>Channel-ID notieren</h3>
+      <p>Rechtsklick auf den Channel → "Copy link". Die URL enthält die Channel-ID (z.B. <code>C0123456789</code>).</p>
+      <p>Du brauchst diese ID später für Zapier.</p>
+    </div>
+
+    <div class="step">
+      <h3>Slack App für Zapier autorisieren</h3>
+      <p>Wenn du später Zapier verbindest, wird es dich bitten die Slack-Integration zu autorisieren. Sag ja.</p>
+    </div>
+  </div>
+
+  <h2 id="notion">Schritt 2: Notion Datenbanken</h2>
+
+  <p>Erstelle 5 Datenbanken. Am einfachsten: eine neue Seite erstellen und alle Datenbanken dort anlegen.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>People Datenbank</h3>
+      <p>Felder:</p>
+      <ul>
+        <li><strong>Name</strong> (Title) - Name der Person</li>
+        <li><strong>Context</strong> (Text) - Wie kennst du sie? Wo getroffen?</li>
+        <li><strong>Follow-ups</strong> (Text) - Was sollst du beim nächsten Treffen erwähnen?</li>
+        <li><strong>Last Updated</strong> (Date) - Wann wurde der Eintrag zuletzt aktualisiert?</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Projects Datenbank</h3>
+      <p>Felder:</p>
+      <ul>
+        <li><strong>Name</strong> (Title) - Projektname</li>
+        <li><strong>Status</strong> (Select) - Optionen: Active, Waiting, Blocked, Someday, Done</li>
+        <li><strong>Next Action</strong> (Text) - Die konkrete nächste Aktion</li>
+        <li><strong>Notes</strong> (Text) - Zusätzliche Notizen</li>
+        <li><strong>Last Updated</strong> (Date)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Ideas Datenbank</h3>
+      <p>Felder:</p>
+      <ul>
+        <li><strong>Title</strong> (Title) - Kurzer Titel</li>
+        <li><strong>One-liner</strong> (Text) - Die Kernidee in einem Satz</li>
+        <li><strong>Elaboration</strong> (Text) - Ausführlichere Beschreibung</li>
+        <li><strong>Created</strong> (Date)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Admin Datenbank</h3>
+      <p>Felder:</p>
+      <ul>
+        <li><strong>Name</strong> (Title) - Was muss erledigt werden?</li>
+        <li><strong>Due Date</strong> (Date) - Deadline</li>
+        <li><strong>Status</strong> (Select) - Optionen: Todo, Done</li>
+        <li><strong>Notes</strong> (Text)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>Inbox Log Datenbank</h3>
+      <p>Das ist dein Audit Trail. Felder:</p>
+      <ul>
+        <li><strong>Original Text</strong> (Title) - Was du in Slack getippt hast</li>
+        <li><strong>Category</strong> (Select) - People, Project, Idea, Admin, Needs Review</li>
+        <li><strong>Filed As</strong> (Text) - Der Name unter dem es abgelegt wurde</li>
+        <li><strong>Confidence</strong> (Number) - 0-1 Score von der AI</li>
+        <li><strong>Timestamp</strong> (Date)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Tipp: Database IDs</div>
+    <p>Für jede Datenbank: Öffne sie als Full Page, kopiere die URL. Die ID ist der lange String vor dem <code>?v=</code>.</p>
+    <p>Beispiel: <code>notion.so/workspace/abc123def456...</code> → die ID ist <code>abc123def456...</code></p>
+  </div>
+
+  <h2 id="zapier">Schritt 3: Zapier verbinden</h2>
+
+  <div class="steps">
+    <div class="step">
+      <h3>Notion-Integration erstellen</h3>
+      <p>Gehe zu <a href="https://www.notion.so/my-integrations" target="_blank">notion.so/my-integrations</a></p>
+      <ol>
+        <li>Klicke "New integration"</li>
+        <li>Name: "Second Brain Bot" (oder was du willst)</li>
+        <li>Capabilities: Content lesen, Content einfügen, Content updaten</li>
+        <li>Kopiere den "Internal Integration Token"</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Integration mit Datenbanken verbinden</h3>
+      <p>Für jede deiner 5 Datenbanken:</p>
+      <ol>
+        <li>Öffne die Datenbank</li>
+        <li>Klicke "..." oben rechts → "Connections"</li>
+        <li>Füge deine "Second Brain Bot" Integration hinzu</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Zapier Account verbinden</h3>
+      <p>In Zapier:</p>
+      <ol>
+        <li>Gehe zu "Apps" → Suche "Slack" → Verbinden mit deinem Workspace</li>
+        <li>Gehe zu "Apps" → Suche "Notion" → Verbinden mit deinem Integration Token</li>
+        <li>Gehe zu "Apps" → Suche "Claude" oder "OpenAI" → API Key eingeben</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="ai">Schritt 4: AI-Provider wählen</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Claude (Anthropic)</h3>
+      <p><strong>Empfohlen.</strong> Besser bei strukturiertem Output und Anweisungen folgen.</p>
+      <ul>
+        <li>API Key: <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></li>
+        <li>Model: claude-3-haiku (schnell & günstig) oder claude-3-sonnet</li>
+        <li>Kosten: ~$0.25 per 1M input tokens</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ChatGPT (OpenAI)</h3>
+      <p>Gute Alternative. Breiter bekannt.</p>
+      <ul>
+        <li>API Key: <a href="https://platform.openai.com" target="_blank">platform.openai.com</a></li>
+        <li>Model: gpt-4o-mini (schnell & günstig) oder gpt-4o</li>
+        <li>Kosten: ~$0.15 per 1M input tokens</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Kosten-Schätzung</div>
+    <p>Bei ~50 Captures pro Tag + Daily Digest + Weekly Review:</p>
+    <ul>
+      <li>AI API: ~$2-5/Monat</li>
+      <li>Zapier: ~$20/Monat</li>
+      <li><strong>Total: ~$25/Monat</strong></li>
+    </ul>
+  </div>
+
+  <h2>Fertig mit der Vorbereitung?</h2>
+
+  <p>Jetzt hast du:</p>
+  <ul>
+    <li>Einen Slack-Channel für Captures</li>
+    <li>5 Notion-Datenbanken</li>
+    <li>Zapier mit Slack, Notion und AI verbunden</li>
+  </ul>
+
+  <p><strong>Nächster Schritt:</strong> <a href="automations/index.html">Die 3 Automationen bauen</a></p>
+</BaseLayout>

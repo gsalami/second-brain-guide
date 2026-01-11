@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Die 12 Prinzipien - Second Brain Guide"
+  description="Die Regeln die erfahrene System-Builder auf die harte Tour gelernt haben. Von 'Ein Verhalten' bis 'Wartbarkeit über Cleverness'."
+>
+  <h1>Die 12 Prinzipien</h1>
+  <p>Die Regeln die erfahrene System-Builder auf die harte Tour gelernt haben. Wenn du diese verstehst, kannst du Dinge bauen die nicht auseinanderfallen.</p>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 1</div>
+    <h3>Reduziere den Job des Menschen auf ein zuverlässiges Verhalten</h3>
+    <p>Wenn dein System drei Verhaltensweisen erfordert, hast du kein System - du hast ein Selbstverbesserungsprogramm. Und Non-Engineers werden Selbstverbesserungsprogramme nicht konsistent durchziehen. Ehrlich gesagt werden die meisten Engineers das auch nicht.</p>
+    <p>Der skalierbare Move ist: Lass den Menschen eine Sache tun. In diesem System ist diese eine Sache: <strong>Gedanken in Slack werfen.</strong></p>
+    <p>Alles andere ist Automation. Klassifikation macht Claude. Filing macht Zapier. Surfacing ist eine geplante Automation.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 2</div>
+    <h3>Trenne Memory von Compute von Interface</h3>
+    <p>Das ist das wichtigste architektonische Prinzip um etwas zu bauen das hält.</p>
+    <ul>
+      <li><strong>Memory</strong> = wo Wahrheit lebt (Notion Datenbanken)</li>
+      <li><strong>Compute</strong> = wo Logik läuft (Zapier + Claude)</li>
+      <li><strong>Interface</strong> = wo der Mensch interagiert (Slack)</li>
+    </ul>
+    <p>Warum trennen? Weil es alles portabel und austauschbar macht. Du kannst dein Interface von Slack zu Teams ändern ohne deine Datenbanken neu zu bauen. Du kannst Claude gegen GPT tauschen ohne deinen Storage anzufassen.</p>
+    <p>Engineers nennen das "Separation of Concerns." Es ist der Unterschied zwischen einem System das graceful evolviert und einem das ein Tangled Mess wird den du Angst hast anzufassen.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 3</div>
+    <h3>Behandle Prompts wie APIs, nicht wie kreatives Schreiben</h3>
+    <p>Ein skalierbarer agentischer Prompt ist ein Contract. Er hat ein fixes Input-Format, ein fixes Output-Format, und keine Überraschungen.</p>
+    <p>Du gibst Claude/ChatGPT ein Schema - "hier sind die exakten Felder die ich brauche." Du gibst ihm Regeln - "Status muss einer dieser fünf Werte sein." Du sagst ihm nur JSON zurückzugeben, ohne Erklärung und ohne Markdown.</p>
+    <p><strong>Das fühlt sich restriktiv an. Das ist der Punkt.</strong></p>
+    <p>Du willst nicht dass das Model auf unkontrollierte Weise helpful ist. Du willst dass es ein Formular ausfüllt. Zuverlässig. Jedes Mal.</p>
+    <p><strong>Zuverlässig schlägt kreativ in Produktionssystemen.</strong></p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 4</div>
+    <h3>Baue Vertrauens-Mechanismen, nicht nur Capabilities</h3>
+    <p>Eine Capability ist: der Bot legt Notizen ab.</p>
+    <p>Ein Vertrauens-Mechanismus ist: Ich glaube dem Filing genug um es weiter zu benutzen, weil ich sehen kann was passiert ist.</p>
+    <p>Vertrauen kommt vom Inbox Log der dir alles zeigt was das System getan hat. Vertrauen kommt von Confidence Scores die dir sagen wie sicher die AI war. Vertrauen kommt vom Fix Button der Korrekturen trivial macht.</p>
+    <p>Jedes Mal wenn du ein System baust, frag: <strong>Was würde jemanden dazu bringen dem zu vertrauen?</strong> Dann bau diese Sache explizit.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 5</div>
+    <h3>Default zu sicherem Verhalten bei Unsicherheit</h3>
+    <p>Ein echtes agentisches System muss wissen wie es graceful failen kann.</p>
+    <p>Wenn Claude/ChatGPT nicht sicher ist wie es was klassifizieren soll, ist das Schlimmste was es tun kann zu raten. Eine falsche Klassifikation verschmutzt deine Datenbank mit schlechten Daten. Schlechte Daten erodieren Vertrauen. Erodiertes Vertrauen killt das System.</p>
+    <p><strong>Der sicherste Default ist: bei Unsicherheit nicht handeln.</strong> Das Item loggen, für Review flaggen, und den Menschen um Klärung bitten.</p>
+    <p>Deshalb haben wir einen Confidence Threshold. Wenn Confidence unter 0.6 ist, legt das System nicht ab. Es hält. Es fragt.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 6</div>
+    <h3>Mach Outputs klein, häufig und actionable</h3>
+    <p>Non-Engineers wollen keine wöchentliche 2.000-Wort-Analyse. Sie wollen eine Top-3-Liste die auf einen Phone-Screen passt.</p>
+    <ul>
+      <li>Daily Digest: unter 150 Wörter</li>
+      <li>Weekly Review: unter 250 Wörter</li>
+    </ul>
+    <p>Kleine Outputs reduzieren kognitive Load. Sie erhöhen die Chance dass du sie tatsächlich liest. Sie erhöhen die Chance dass du auf sie reagierst.</p>
+    <p><strong>Agentische Systeme skalieren wenn sie Outputs produzieren die klein, nützlich und zuverlässig in einem festen Cadence sind.</strong></p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 7</div>
+    <h3>Benutze "Next Action" als Unit of Execution</h3>
+    <p>Die meisten Projekt-Notizen scheitern weil sie Intentionen speichern, nicht Aktionen.</p>
+    <ul>
+      <li><strong>"An der Website arbeiten"</strong> ist eine Intention. Nicht ausführbar.</li>
+      <li><strong>"Sarah mailen um die Copy-Deadline zu bestätigen"</strong> ist eine Aktion. Spezifisch. Konkret.</li>
+    </ul>
+    <p>Deshalb hat die Projects-Datenbank ein Feld namens "Next Action." Und deshalb ist der Classification-Prompt darauf getunt, spezifische Aktionen aus vagen Statements zu extrahieren.</p>
+    <p>Wenn du "muss Fortschritt beim Website-Redesign machen" in deine Inbox dumpst, sollte die AI was zurückgeben wie: <em>"Next Action: Kickoff-Meeting mit Design-Team schedulen."</em></p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 8</div>
+    <h3>Bevorzuge Routing über Organisieren</h3>
+    <p>Menschen hassen Organisieren. Oder genauer: die meisten Menschen hassen Organisieren. Die 5% die genuinely genießen Taxonomien zu bauen sind bereits gut bedient von existierenden Tools.</p>
+    <p><strong>Die gute Nachricht:</strong> AI ist exzellent im Routing. Du gibst ihr einen kleinen Satz von Buckets und klare Kriterien, und sie sortiert Dinge zuverlässig in die richtigen Buckets.</p>
+    <p>Deshalb hat dieses System nur vier Kategorien: People, Projects, Ideas, Admin. Mehr Kategorien können präziser fühlen, aber sie sind schwerer zu skalieren.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 9</div>
+    <h3>Halte Kategorien und Felder schmerzhaft klein</h3>
+    <p>Das ist counterintuitiv für smarte Leute. Wir wollen Reichhaltigkeit. Wir wollen Nuance. Aber <strong>Reichhaltigkeit erzeugt Friction. Und Friction killt Adoption.</strong></p>
+    <ul>
+      <li>People Datenbank: 5 Felder</li>
+      <li>Projects Datenbank: 6 Felder</li>
+      <li>Ideas Datenbank: 5 Felder</li>
+    </ul>
+    <p>Du denkst vielleicht: aber was ist mit Priority Levels? Project Phases? Ideas mit Projects verlinken?</p>
+    <p><strong>Du kannst all das später hinzufügen.</strong> Aber du solltest es nicht am Start hinzufügen. Starte einfach. Bleib einfach bis du genuinen Schmerz fühlst den ein neues Feld lösen würde.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 10</div>
+    <h3>Design für Restart, nicht für Perfektion</h3>
+    <p>Ein skalierbares System nimmt an dass User abfallen werden.</p>
+    <p>Leben passiert. Du wirst krank. Du reist. Du hast eine brutale Woche bei der Arbeit. Du vergisst zehn Tage lang irgendwas zu capturen. Das ist normal.</p>
+    <p><strong>Die Frage ist: Was passiert wenn du zurückkommst?</strong></p>
+    <p>Wenn das Verpassen einer Woche ein Backlog-Monster erzeugt, wirst du nicht restarten. Du wirst dich nur schlecht fühlen.</p>
+    <p>Deshalb sagt das Operating Manual explizit: <strong>Nicht aufholen. Einfach restarten.</strong> Mach einen 10-minütigen Brain Dump. Was auch immer gerade in deinem Kopf ist. Mach dir keine Sorgen über die letzten zehn Tage. Morgen weitermachen.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 11</div>
+    <h3>Baue einen Workflow, dann hänge Module an</h3>
+    <p>Die Versuchung ist alles auf einmal zu bauen. Voice Capture und Email-Integration und Kalender-Sync und Geburtstags-Reminder und Meeting-Prep und—</p>
+    <p><strong>Tu's nicht.</strong></p>
+    <p>Bau zuerst den Core Loop:</p>
+    <ol>
+      <li>Capture zu Slack</li>
+      <li>File zu Notion</li>
+      <li>Daily Digest bekommen</li>
+      <li>Weekly Review bekommen</li>
+    </ol>
+    <p>Das ist das Minimum Viable System. Bring es zum Laufen. Benutze es einen Monat. Vertraue ihm.</p>
+    <p>Dann, sobald der Core Loop solid ist, kannst du Module hinzufügen. Jedes Module hängt an den Core Loop an ohne ihn zu modifizieren. Wenn ein Module bricht, läuft der Core weiter.</p>
+  </div>
+
+  <div class="principle">
+    <div class="principle-number">Prinzip 12</div>
+    <h3>Optimiere für Wartbarkeit über Cleverness</h3>
+    <p>Die Engineering-Versuchung ist ein schönes System zu bauen. Elegante Abstraktionen. Sophisticated Logic. Clevere Automationen die jeden Edge Case handlen.</p>
+    <p><strong>Die Real-World-Realität ist dass bewegende Teile Failure Points sind.</strong></p>
+    <ul>
+      <li>Jedes zusätzliche Tool ist was das brechen kann</li>
+      <li>Jeder zusätzliche Step in deiner Automation ist was das failen kann</li>
+      <li>Jede clevere Conditional ist was du um 21 Uhr debuggen musst</li>
+    </ul>
+    <p><strong>Optimiere für weniger Tools, weniger Steps, klare Logs, einfache Reconnects.</strong></p>
+    <p>Wenn deine Zapier-Automation stoppt weil dein Slack-Token expired ist - was passieren wird, alle paar Monate - willst du es in fünf Minuten fixen, nicht eine Stunde debuggen.</p>
+    <p>Das ist Wartbarkeit. Das ist was ein System Jahre halten lässt statt Wochen.</p>
+  </div>
+
+  <div class="tool-box">
+    <div class="tool-box-title">Nächster Schritt</div>
+    <p>Jetzt kennst du die Prinzipien. Zeit zu bauen: <a href="setup/index.html">Setup Guide</a></p>
+  </div>
+</BaseLayout>
